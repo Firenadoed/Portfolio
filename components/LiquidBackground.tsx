@@ -16,11 +16,12 @@ function Plane({
   speed = 0.5,
 }: LiquidBackgroundProps) {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
+  const startTimeRef = useRef<number>(performance.now());
 
-  useFrame(({ clock }) => {
+  useFrame(() => {
     if (materialRef.current) {
-      materialRef.current.uniforms.uTime.value =
-        clock.getElapsedTime() * speed;
+      const elapsed = (performance.now() - startTimeRef.current) * 0.001;
+      materialRef.current.uniforms.uTime.value = elapsed * speed;
     }
   });
 
@@ -83,7 +84,7 @@ function Plane({
 
             float n = fbm(uv + q * uNoiseStrength * 0.3);
 
-            // Vintage Manga Paper Color Palette
+            // Vintage Paper Color Palette
             vec3 paperBase = vec3(0.92, 0.91, 0.86);   // #EBE9DC
             vec3 paperTone = vec3(0.87, 0.85, 0.80);   // Subtle newsprint tone
 
