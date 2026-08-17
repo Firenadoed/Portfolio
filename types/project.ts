@@ -10,11 +10,25 @@ import {
   SiTailwindcss,
   SiLeaflet,
   SiExpress,
+  SiPostgresql,
+  SiLaravel,
+  SiPhp,
+  SiMysql,
 } from "react-icons/si";
 
 export type TechIcon = {
   name: string;
   icon: string;
+};
+
+export type ProjectFeature = {
+  title: string;
+  description: string;
+};
+
+export type ProjectChallenge = {
+  challenge: string;
+  solution: string;
 };
 
 export type Project = {
@@ -26,8 +40,10 @@ export type Project = {
   techStack: TechIcon[];
   liveUrl: string;
   gallery: string[];
+  features: ProjectFeature[];
+  challenges: ProjectChallenge[];
   sections: {
-    overview: string;
+    architecture: string;
   };
 };
 
@@ -41,7 +57,11 @@ export const iconMap: IconMap = {
   nextjs: SiNextdotjs,
   node: SiNodedotjs,
   supabase: SiSupabase,
+  postgresql: SiPostgresql,
   tailwind: SiTailwindcss,
   leaflet: SiLeaflet,
   express: SiExpress,
+  laravel: SiLaravel,
+  php: SiPhp,
+  mysql: SiMysql,
 };

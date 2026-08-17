@@ -11,9 +11,9 @@ interface LiquidBackgroundProps {
 }
 
 function Plane({
-  noiseStrength = 8.0,
-  grainStrength = 0.08,
-  speed = 1.0,
+  noiseStrength = 6.0,
+  grainStrength = 0.05,
+  speed = 0.5,
 }: LiquidBackgroundProps) {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
 
@@ -37,14 +37,9 @@ function Plane({
         }}
         vertexShader={`
           varying vec2 vUv;
-
           void main() {
             vUv = uv;
-
-            gl_Position =
-              projectionMatrix *
-              modelViewMatrix *
-              vec4(position, 1.0);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
           }
         `}
         fragmentShader={`
@@ -54,34 +49,25 @@ function Plane({
           varying vec2 vUv;
 
           float random(vec2 st) {
-            return fract(
-              sin(dot(st.xy, vec2(12.9898,78.233))) *
-              43758.5453123
-            );
+            return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
           }
 
           float noise(vec2 st) {
             vec2 i = floor(st);
             vec2 f = fract(st);
-
             float a = random(i);
             float b = random(i + vec2(1.0, 0.0));
             float c = random(i + vec2(0.0, 1.0));
             float d = random(i + vec2(1.0, 1.0));
-
             vec2 u = f * f * (3.0 - 2.0 * f);
-
-            return mix(a, b, u.x)
-              + (c - a) * u.y * (1.0 - u.x)
-              + (d - b) * u.x * u.y;
+            return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
           }
 
-          // Fractal Brownian Motion (FBM) for organic, high-detail liquid distortion
           float fbm(vec2 st) {
             float value = 0.0;
             float amplitude = 0.5;
             float frequency = 1.0;
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < 3; i++) {
               value += amplitude * noise(st * frequency);
               frequency *= 2.0;
               amplitude *= 0.5;
@@ -90,44 +76,24 @@ function Plane({
           }
 
           void main() {
-            // Scale UVs for noise density
-            vec2 uv = vUv * 4.0;
-
-            // Animate domain warping shifts using time
+            vec2 uv = vUv * 3.0;
             vec2 q = vec2(0.0);
-            q.x = fbm(uv + vec2(0.0, uTime * 0.05));
-            q.y = fbm(uv + vec2(1.0, uTime * 0.05));
+            q.x = fbm(uv + vec2(0.0, uTime * 0.03));
+            q.y = fbm(uv + vec2(1.0, uTime * 0.03));
 
-            vec2 r = vec2(0.0);
-            r.x = fbm(uv + q + vec2(1.7, 9.2) + uTime * 0.02);
-            r.y = fbm(uv + q + vec2(8.3, 2.8) + uTime * 0.02);
+            float n = fbm(uv + q * uNoiseStrength * 0.3);
 
-            // Warp domain with noise strength
-            float n = fbm(uv + r * uNoiseStrength * 0.5);
+            // Vintage Manga Paper Color Palette
+            vec3 paperBase = vec3(0.92, 0.91, 0.86);   // #EBE9DC
+            vec3 paperTone = vec3(0.87, 0.85, 0.80);   // Subtle newsprint tone
 
-            // Generate marble-like wave structure
-            float marble = sin(
-              (uv.y * 5.0)
-              + n * uNoiseStrength
-              + uTime * 0.3
-            );
+            vec3 finalColor = mix(paperBase, paperTone, n);
 
-            // Create smooth high-contrast mask for dark colors
-            float color = smoothstep(-0.3, 0.7, marble);
-
-            // Premium deep slate/ink dark palette
-            vec3 finalColor = mix(
-              vec3(0.015, 0.015, 0.018), // deep matte black
-              vec3(0.11, 0.11, 0.14),     // premium dark slate
-              color
-            );
-
-            // Dynamic high-frequency grain noise (film grain/static)
-            vec2 grainUv = vUv * 1000.0;
-            float grainSeed = uTime * 12.0;
+            // Paper grain noise
+            vec2 grainUv = vUv * 800.0;
+            float grainSeed = uTime * 6.0;
             float grain = (random(grainUv + fract(grainSeed)) - 0.5) * uGrainStrength;
             
-            // Overlay grain texture onto color
             finalColor += vec3(grain);
 
             gl_FragColor = vec4(finalColor, 1.0);
@@ -139,12 +105,12 @@ function Plane({
 }
 
 export default function LiquidBackground({
-  noiseStrength = 8.0,
-  grainStrength = 0.08,
-  speed = 1.0,
+  noiseStrength = 6.0,
+  grainStrength = 0.05,
+  speed = 0.5,
 }: LiquidBackgroundProps) {
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0 pointer-events-none opacity-60">
       <Canvas camera={{ position: [0, 0, 2] }}>
         <Plane
           noiseStrength={noiseStrength}

@@ -44,23 +44,28 @@ export default function GallerySlider({
   return (
     <>
       <section className="mt-12">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-semibold">
-            Gallery
-          </h2>
+        <div className="flex items-center justify-between border-b-3 border-[#141412] pb-3 mb-6">
+          <div className="flex items-center gap-2">
+            <span className="bg-[#D32F2F] text-white text-[10px] font-bold font-display px-2 py-0.5 uppercase">
+              GALLERY
+            </span>
+            <h2 className="text-xl font-black font-display uppercase text-[#141412]">
+              PROJECT SCREENSHOTS & GALLERY
+            </h2>
+          </div>
 
           {images.length > 1 && (
             <div className="flex gap-2">
               <button
                 onClick={prevSlide}
-                className="p-2 rounded-lg border border-zinc-700 hover:bg-zinc-800 transition"
+                className="p-2 bg-white text-[#141412] border-2 border-[#141412] shadow-[2px_2px_0px_0px_#141412] hover:bg-[#D32F2F] hover:text-white transition"
               >
                 <FaArrowLeft />
               </button>
 
               <button
                 onClick={nextSlide}
-                className="p-2 rounded-lg border border-zinc-700 hover:bg-zinc-800 transition"
+                className="p-2 bg-white text-[#141412] border-2 border-[#141412] shadow-[2px_2px_0px_0px_#141412] hover:bg-[#D32F2F] hover:text-white transition"
               >
                 <FaArrowRight />
               </button>
@@ -78,14 +83,15 @@ export default function GallerySlider({
                 w-72
                 h-44
                 overflow-hidden
-                rounded-xl
+                border-3 border-[#141412]
                 transition-all
                 duration-300
                 cursor-pointer
+                bg-white
                 ${
                   currentIndex === index && !isOpen
-                    ? "ring-2 ring-white scale-105"
-                    : "ring-1 ring-zinc-700 opacity-80 hover:opacity-100 hover:scale-105"
+                    ? "shadow-[6px_6px_0px_0px_#D32F2F] -translate-y-1"
+                    : "shadow-[3px_3px_0px_0px_#141412] opacity-90 hover:opacity-100 hover:-translate-y-1"
                 }
               `}
             >
@@ -95,60 +101,54 @@ export default function GallerySlider({
                 fill
                 className="object-cover"
               />
-
-              {currentIndex === index && !isOpen && (
-                <div className="absolute inset-0 bg-black/20 flex items-end">
-                </div>
-              )}
+              <div className="absolute top-2 right-2 bg-[#141412] text-white text-[9px] font-mono font-bold px-1.5 py-0.5">
+                #{index + 1}
+              </div>
             </button>
           ))}
         </div>
 
-        <p className="text-center text-zinc-500 text-sm mt-6">
-          {currentIndex + 1} / {images.length}
+        <p className="text-center font-mono font-bold text-[#141412] text-xs mt-4">
+          IMAGE {currentIndex + 1} OF {images.length}
         </p>
       </section>
 
       {/* Fullscreen Lightbox */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+          className="fixed inset-0 z-50 bg-[#141412]/95 flex items-center justify-center p-4"
           onClick={closeLightbox}
         >
-          {/* Close button */}
           <button
             onClick={closeLightbox}
             className="
               absolute
-              top-4
-              right-4
+              top-6
+              right-6
               text-white
-              bg-black/50
-              hover:bg-black/80
+              bg-[#D32F2F]
               p-3
-              rounded-full
+              border-2 border-white
+              shadow-[3px_3px_0px_0px_#ffffff]
               transition
               z-10
-              border
-              border-white/20
+              hover:scale-105
             "
           >
-            <FaTimes size={24} />
+            <FaTimes size={20} />
           </button>
 
-          {/* Image Container */}
           <div
-            className="relative w-full max-w-6xl h-[80vh] mx-4"
+            className="relative w-full max-w-5xl h-[80vh] bg-[#EBE9DC] border-4 border-white p-4 flex items-center justify-center shadow-[10px_10px_0px_0px_#D32F2F]"
             onClick={(e) => e.stopPropagation()}
           >
             <Image
               src={images[currentIndex]}
               alt={`${title} screenshot ${currentIndex + 1}`}
               fill
-              className="object-contain"
+              className="object-contain p-2"
             />
 
-            {/* Left Arrow */}
             {images.length > 1 && (
               <button
                 onClick={(e) => {
@@ -160,22 +160,18 @@ export default function GallerySlider({
                   left-4
                   top-1/2
                   -translate-y-1/2
-                  bg-black/50
-                  hover:bg-black/80
+                  bg-[#141412]
                   text-white
                   p-3
-                  rounded-full
+                  border-2 border-white
                   transition
-                  border
-                  border-white/20
-                  hover:scale-110
+                  hover:bg-[#D32F2F]
                 "
               >
-                <FaArrowLeft size={24} />
+                <FaArrowLeft size={20} />
               </button>
             )}
 
-            {/* Right Arrow */}
             {images.length > 1 && (
               <button
                 onClick={(e) => {
@@ -187,24 +183,20 @@ export default function GallerySlider({
                   right-4
                   top-1/2
                   -translate-y-1/2
-                  bg-black/50
-                  hover:bg-black/80
+                  bg-[#141412]
                   text-white
                   p-3
-                  rounded-full
+                  border-2 border-white
                   transition
-                  border
-                  border-white/20
-                  hover:scale-110
+                  hover:bg-[#D32F2F]
                 "
               >
-                <FaArrowRight size={24} />
+                <FaArrowRight size={20} />
               </button>
             )}
 
-            {/* Counter */}
-            <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm bg-black/50 px-3 py-1 rounded-full">
-              {currentIndex + 1} / {images.length}
+            <p className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-[#141412] text-white text-xs font-mono font-bold px-3 py-1 border border-white">
+              IMAGE {currentIndex + 1} / {images.length}
             </p>
           </div>
         </div>

@@ -2,17 +2,6 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import {
-  SiTypescript,
-  SiReact,
-  SiExpo,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiSupabase,
-  SiTailwindcss,
-  SiLeaflet,
-  SiExpress,
-} from "react-icons/si";
 import Link from "next/link";
 import { projects } from "../data/projects";
 import { iconMap } from "../types/project";
@@ -22,8 +11,6 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
-  const [glowX, setGlowX] = useState(50);
-  const [glowY, setGlowY] = useState(50);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -31,28 +18,20 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    
+
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    
-    // Subtle rotation range ±12 degrees
-    const rotateYValue = ((x - centerX) / centerX) * 12;
-    const rotateXValue = ((centerY - y) / centerY) * 12;
-    
-    const glowXValue = (x / rect.width) * 100;
-    const glowYValue = (y / rect.height) * 100;
-    
+
+    const rotateYValue = ((x - centerX) / centerX) * 6;
+    const rotateXValue = ((centerY - y) / centerY) * 6;
+
     setRotateY(rotateYValue);
     setRotateX(rotateXValue);
-    setGlowX(glowXValue);
-    setGlowY(glowYValue);
   };
 
   const handleMouseLeave = () => {
     setRotateX(0);
     setRotateY(0);
-    setGlowX(50);
-    setGlowY(50);
   };
 
   return (
@@ -68,15 +47,6 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
       }}
       className={className}
     >
-      {/* Subtle glow that follows the mouse */}
-      <div
-        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{
-          background: `radial-gradient(circle at ${glowX}% ${glowY}%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 80%)`,
-          zIndex: 1,
-        }}
-      />
-      
       {children}
     </div>
   );
@@ -84,110 +54,158 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
 
 export default function Projects() {
   return (
-    <section id="projects" className="pt-24 p-8">
-      <h2 className="text-2xl font-bold mb-6">
-        Projects
-      </h2>
+    <section id="projects" className="p-6 md:p-8">
+      {/* Chapter Section Header */}
+      <div className="flex items-center justify-between border-b-4 border-[#141412] pb-3 mb-8">
+        <div className="flex items-center gap-3">
+          <span className="bg-[#D32F2F] text-white text-xs font-bold font-display px-3 py-1 border-2 border-[#141412] shadow-[2px_2px_0px_0px_#141412]">
+            CH. 02
+          </span>
+          <h2 className="text-xl md:text-2xl font-black font-display tracking-wider uppercase text-[#141412]">
+            THE PROJECTS & CASE STUDIES
+          </h2>
+        </div>
+        <Link
+          href="/projects"
+          className="font-mono text-xs font-bold text-[#D32F2F] hover:text-[#141412] uppercase tracking-wider flex items-center gap-1"
+        >
+          <span>ALL PROJECTS ({projects.length})</span>
+          <span>→</span>
+        </Link>
+      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {projects.map((project: Project) => (
+      {/* Projects Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {projects.map((project: Project, index: number) => (
           <TiltCard
             key={project.title}
             className="
+              manga-panel
+              bg-[#F8F7F0]
               group
-              overflow-hidden
-              rounded-2xl
-              border
-              border-zinc-800
-              bg-zinc-900/40
-              backdrop-blur-sm
-              hover:border-zinc-600
-              transition-all
-              duration-300
-              relative
-              cursor-pointer
               flex
               flex-col
+              justify-between
+              overflow-hidden
+              cursor-pointer
+              hover:-translate-x-1 hover:-translate-y-1
+              hover:shadow-[6px_6px_0px_0px_#D32F2F]
+              transition-all duration-200
+              relative
             "
           >
-            {/* Image */}
-            <div className="relative h-48 w-full overflow-hidden flex-shrink-0">
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
+            {/* Speed Lines Overlay on Hover */}
+            <div className="absolute inset-0 manga-speed-lines opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10" />
 
-            {/* Content */}
-            <div className="p-5 relative z-10 flex flex-col flex-1">
-              <h3 className="text-lg font-semibold">
-                {project.title}
-              </h3>
+            <div>
+              {/* Card Header Bar */}
+              <div className="bg-[#141412] text-[#F8F7F0] px-4 py-2 flex items-center justify-between border-b-3 border-[#141412] relative z-20">
+                <div className="flex items-center gap-2">
+                  <span className="bg-[#D32F2F] text-white text-[10px] font-bold font-display px-1.5 py-0.5">
+                    PROJECT {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-display font-bold text-xs tracking-wider uppercase">
+                    CASE STUDY
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] text-emerald-400 font-bold uppercase">
+                  {project.status}
+                </span>
+              </div>
 
-              {/* Fixed height description container */}
-              <div className="h-[72px] mt-2">
-                <p className="text-sm text-zinc-400 line-clamp-3">
+              {/* Project Image Frame */}
+              <div className="relative h-52 w-full overflow-hidden border-b-3 border-[#141412] bg-white z-20">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 screentone-pattern opacity-15 pointer-events-none" />
+                
+                <div className="absolute bottom-2 right-2 bg-[#141412] text-white text-[10px] font-mono font-bold px-2 py-0.5 border border-white">
+                  FULL STACK APP
+                </div>
+              </div>
+
+              {/* Content Body */}
+              <div className="p-5 relative z-20">
+                <h3 className="text-xl font-black font-display text-[#141412] uppercase tracking-wide group-hover:text-[#D32F2F] transition-colors flex items-center justify-between">
+                  <span>{project.title}</span>
+                  <span className="text-xs font-mono text-[#D32F2F] opacity-0 group-hover:opacity-100 transition-opacity">
+                    ──────►
+                  </span>
+                </h3>
+
+                <p className="text-xs text-[#141412]/80 leading-relaxed font-medium mt-2 line-clamp-3">
                   {project.shortDescription}
                 </p>
               </div>
+            </div>
 
-              {/* Bottom section with tech stack and link */}
-              <div className="flex items-center justify-between mt-auto pt-5">
-                {/* Tech Stack */}
-                <div className="flex gap-3">
-                  {project.techStack.map((tech: TechIcon) => {
-                    const Icon = iconMap[tech.icon as keyof IconMap];
-                    
-                    if (!Icon) return null;
+            {/* Bottom Footer Section */}
+            <div className="p-5 pt-0 border-t-2 border-dashed border-[#141412]/20 mt-4 flex items-center justify-between gap-4 relative z-20">
+              {/* Tech Stack Icons */}
+              <div className="flex items-center gap-2 flex-wrap">
+                {project.techStack.map((tech: TechIcon) => {
+                  const Icon = iconMap[tech.icon as keyof IconMap];
+                  if (!Icon) return null;
 
-                    return (
-                      <div
-                        key={tech.name}
-                        className="group/icon relative"
-                      >
-                        <Icon
-                          size={18}
-                          className="text-zinc-400 hover:text-white transition"
-                        />
-
-                        <span
-                          className="
-                            absolute
-                            bottom-7
-                            left-1/2
-                            -translate-x-1/2
-                            whitespace-nowrap
-                            rounded-md
-                            bg-black
-                            px-2
-                            py-1
-                            text-[10px]
-                            text-white
-                            opacity-0
-                            group-hover/icon:opacity-100
-                            transition
-                            pointer-events-none
-                          "
-                        >
-                          {tech.name}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="text-sm text-zinc-300 hover:text-white transition flex-shrink-0"
-                >
-                  View Details →
-                </Link>
+                  return (
+                    <Link
+                      key={tech.name}
+                      href={`/projects?tech=${encodeURIComponent(tech.name)}`}
+                      className="group/icon relative bg-white p-1.5 border border-[#141412] shadow-[1px_1px_0px_0px_#141412] hover:bg-[#D32F2F] hover:text-white transition-colors"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Icon size={14} />
+                      <span className="absolute bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#141412] text-white px-2 py-0.5 text-[9px] font-mono font-bold opacity-0 group-hover/icon:opacity-100 transition pointer-events-none z-30">
+                        Filter by {tech.name}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
+
+              {/* Link CTA Button */}
+              <Link
+                href={`/projects/${project.slug}`}
+                className="
+                  inline-flex items-center gap-1.5
+                  px-4 py-2
+                  bg-[#141412] text-white
+                  font-display font-bold text-xs uppercase tracking-wider
+                  border-2 border-[#141412]
+                  group-hover:bg-[#D32F2F] transition-all
+                  shadow-[2px_2px_0px_0px_#141412]
+                  flex-shrink-0
+                "
+              >
+                <span>VIEW CASE STUDY</span>
+                <span>→</span>
+              </Link>
             </div>
           </TiltCard>
         ))}
+      </div>
+
+      {/* View All Projects Button */}
+      <div className="mt-8 text-center">
+        <Link
+          href="/projects"
+          className="
+            inline-flex items-center gap-2
+            px-6 py-3
+            bg-[#141412] text-white
+            font-display font-bold text-xs uppercase tracking-widest
+            border-2 border-[#141412]
+            hover:bg-[#D32F2F] transition-all
+            shadow-[3px_3px_0px_0px_#141412]
+          "
+        >
+          <span>EXPLORE ALL PROJECTS & TECH FILTERS</span>
+          <span>→</span>
+        </Link>
       </div>
     </section>
   );
