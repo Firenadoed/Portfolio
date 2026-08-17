@@ -28,7 +28,7 @@ export const projects: Project[] = [
   {
     slug: "laundrygo",
     title: "Laundry Shop Booking and Management System",
-    image: "/LaundryGo/LaundryGo_main.jpeg",
+    image: "/laundrygo/laundrygo_main.jpeg",
     shortDescription:
       "LaundryGo is a complete laundry management ecosystem consisting of three interconnected platforms: a customer booking mobile app, a delivery management app, and a web-based administration system for shop owners and employees.",
     status: "Completed",
@@ -45,10 +45,10 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://laundryadmin-rust.vercel.app/",
     gallery: [
-      "/LaundryGo/app4.jpg",
-      "/LaundryGo/app1.jpg",
-      "/LaundryGo/app2.jpg",
-      "/LaundryGo/app3.jpg",
+      "/laundrygo/app4.jpg",
+      "/laundrygo/app1.jpg",
+      "/laundrygo/app2.jpg",
+      "/laundrygo/app3.jpg",
     ],
     features: [
       {
@@ -91,7 +91,7 @@ export const projects: Project[] = [
   {
     slug: "figgerits-word-game",
     title: "Figgerits Word Game",
-    image: "/Figgerits/main.jpg",
+    image: "/figgerits/main.jpg",
     shortDescription:
       "A programming-themed puzzle game where players decode clues and discover hidden words related to software engineering concepts.",
     status: "Completed",
@@ -101,9 +101,9 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://game-wsn3.onrender.com",
     gallery: [
-      "/Figgerits/game1.png",
-      "/Figgerits/game2.png",
-      "/Figgerits/game3.png",
+      "/figgerits/game1.png",
+      "/figgerits/game2.png",
+      "/figgerits/game3.png",
     ],
     features: [
       {
