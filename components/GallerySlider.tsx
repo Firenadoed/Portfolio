@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { FaArrowLeft, FaArrowRight, FaTimes } from "react-icons/fa";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface GallerySliderProps {
   images: string[];
@@ -15,6 +15,14 @@ export default function GallerySlider({
 }: GallerySliderProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+
+  // Lock body scroll while the lightbox is open; cleanup restores it on close/unmount.
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
   if (!images?.length) return null;
 
@@ -33,12 +41,10 @@ export default function GallerySlider({
   const openLightbox = (index: number) => {
     setCurrentIndex(index);
     setIsOpen(true);
-    document.body.style.overflow = "hidden";
   };
 
   const closeLightbox = () => {
     setIsOpen(false);
-    document.body.style.overflow = "auto";
   };
 
   return (

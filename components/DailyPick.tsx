@@ -24,6 +24,12 @@ interface DailyPickData {
   manga: DailyEntry | null;
 }
 
+async function fetchDailyPick(): Promise<DailyPickData> {
+  const res = await fetch("/api/daily-pick");
+  if (!res.ok) throw new Error("Failed to fetch");
+  return res.json();
+}
+
 function statusLabel(status: string | null): string {
   if (!status) return "—";
   return status
@@ -171,10 +177,7 @@ export default function DailyPick() {
     setLoading(true);
     setError(false);
     try {
-      const res = await fetch("/api/daily-pick");
-      if (!res.ok) throw new Error("Failed to fetch");
-      const json = await res.json();
-      setData(json);
+      setData(await fetchDailyPick());
     } catch {
       setError(true);
     } finally {
@@ -182,8 +185,24 @@ export default function DailyPick() {
     }
   };
 
+  // Initial load: state already starts as loading=true, so only async callbacks set state.
   useEffect(() => {
-    fetchData();
+    let cancelled = false;
+
+    fetchDailyPick()
+      .then((json) => {
+        if (!cancelled) setData(json);
+      })
+      .catch(() => {
+        if (!cancelled) setError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
@@ -202,7 +221,7 @@ export default function DailyPick() {
 
         <div className="flex items-center gap-3">
           <span className="font-mono text-[10px] font-bold text-zinc-500 uppercase tracking-widest hidden sm:inline">
-            FROM FIRENADO'S MAL LIST
+            FROM FIRENADO&apos;S MAL LIST
           </span>
           <button
             onClick={fetchData}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { workExperiences, certificates, WorkExperience, Certificate } from "@/data/experience";
-import { FaBriefcase, FaCertificate, FaExternalLinkAlt, FaCheckCircle, FaCalendarAlt, FaMapMarkerAlt, FaExpand, FaTimes } from "react-icons/fa";
+import { FaBriefcase, FaCertificate, FaCheckCircle, FaCalendarAlt, FaMapMarkerAlt, FaExpand, FaTimes } from "react-icons/fa";
 
 export default function Experience() {
   const [activeSection, setActiveSection] = useState<"experience" | "certificates">("experience");

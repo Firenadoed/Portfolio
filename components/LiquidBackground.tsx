@@ -16,12 +16,10 @@ function Plane({
   speed = 0.5,
 }: LiquidBackgroundProps) {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
-  const startTimeRef = useRef<number>(performance.now());
 
-  useFrame(() => {
+  useFrame(({ clock }) => {
     if (materialRef.current) {
-      const elapsed = (performance.now() - startTimeRef.current) * 0.001;
-      materialRef.current.uniforms.uTime.value = elapsed * speed;
+      materialRef.current.uniforms.uTime.value = clock.elapsedTime * speed;
     }
   });
 

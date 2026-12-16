@@ -75,7 +75,7 @@ export default function Contact() {
                 FINAL CHAPTER
               </span>
               <h3 className="text-3xl font-black font-display text-[#141412] uppercase tracking-tight mt-2">
-                LET'S COLLABORATE
+                LET&apos;S COLLABORATE
               </h3>
               <p className="text-sm text-[#141412]/80 leading-relaxed font-medium mt-3">
                 Have a project in mind, want to collaborate on a web application, or discuss full-stack development opportunities? Send a message directly.

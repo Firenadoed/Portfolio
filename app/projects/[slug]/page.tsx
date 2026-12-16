@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { projects, Project } from "../../../data/projects";
+import { projects } from "../../../data/projects";
 import { FaPlay, FaArrowLeft, FaCheckCircle, FaTools, FaArrowRight } from "react-icons/fa";
 import GallerySlider from "../../../components/GallerySlider";
 import { iconMap } from "../../../types/project";

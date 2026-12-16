@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -278,7 +278,7 @@ function ProjectsContent() {
         ) : (
           <div className="manga-panel bg-white p-12 text-center border-3 border-[#141412] shadow-[4px_4px_0px_0px_#141412]">
             <h3 className="text-xl font-black font-display uppercase text-[#141412] mb-2">
-              NO PROJECTS FOUND MATCHING "{selectedTech}"
+              NO PROJECTS FOUND MATCHING &quot;{selectedTech}&quot;
             </h3>
             <p className="text-xs text-zinc-600 font-mono mb-6">
               Try selecting a different technology filter or reset to view all projects.
