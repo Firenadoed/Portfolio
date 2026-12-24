@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const SPEED = 115; // CSS pixels per second
+const SPEED = 70; // CSS pixels per second
 const WIDTH = 80;
 const HEIGHT = 64;
 
