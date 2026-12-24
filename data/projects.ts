@@ -151,7 +151,7 @@ export const projects: Project[] = [
     image: "/laundrygo/laundrygo_main.jpeg",
     shortDescription:
       "LaundryGo is a complete laundry management ecosystem consisting of three interconnected platforms: a customer booking mobile app, a delivery management app, and a web-based administration system for shop owners and employees.",
-    status: "Completed",
+    status: "Live",
     techStack: [
       { name: "React Native", icon: "react" },
       { name: "Expo", icon: "expo" },
@@ -214,7 +214,7 @@ export const projects: Project[] = [
     image: "/figgerits/menu.png",
     shortDescription:
       "A programming-themed puzzle game where players decode clues and discover hidden words related to software engineering concepts.",
-    status: "Completed",
+    status: "Live",
     techStack: [
       { name: "Node.js", icon: "node" },
       { name: "Express.js", icon: "express" },
