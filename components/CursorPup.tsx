@@ -16,8 +16,7 @@ export default function CursorPup() {
     );
     let x = WIDTH / 2;
     let y = window.innerHeight - HEIGHT / 2;
-    let mouseX = 0;
-    let mouseY = 0;
+    let pointer: { x: number; y: number } | null = null;
     let facing = 1;
     let frame = 0;
     let wagTimer = 0;
@@ -42,13 +41,15 @@ export default function CursorPup() {
     function chase(now: number) {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
-      const dx = mouseX - x;
-      const dy = mouseY - y;
+      const dx = (pointer?.x ?? WIDTH / 2) - x;
+      const dy = (pointer?.y ?? window.innerHeight - HEIGHT / 2) - y;
       const distance = Math.hypot(dx, dy);
       if (Math.abs(dx) > 6) facing = Math.sign(dx);
 
       // Leave room around the pointer and tolerate small movements at rest.
-      if (distance <= (running ? 40 : 55)) {
+      const stopDistance = pointer ? (running ? 40 : 55) : 0;
+      if (distance <= stopDistance) {
+        if (!pointer) facing = 1;
         running = false;
         frame = 0;
         sit();
@@ -56,7 +57,7 @@ export default function CursorPup() {
       }
 
       running = true;
-      const step = Math.min(SPEED * dt, distance - 39) / distance;
+      const step = Math.min(SPEED * dt, distance - (pointer ? 39 : 0)) / distance;
       x += dx * step;
       y += dy * step;
       draw(Math.floor(now / 70) % 8);
@@ -71,34 +72,44 @@ export default function CursorPup() {
       pup.style.visibility = "hidden";
     }
 
-    function follow(event: PointerEvent) {
-      if (!motion.matches || event.pointerType !== "mouse") return hide();
-      mouseX = event.clientX;
-      mouseY = event.clientY;
+    function start() {
       if (frame) return;
-      if (pup.style.visibility === "visible" && Math.hypot(mouseX - x, mouseY - y) <= 55) return;
       clearTimeout(wagTimer);
       lastTime = performance.now();
       frame = requestAnimationFrame(chase);
     }
 
+    function goHome() {
+      pointer = null;
+      if (!motion.matches) return hide();
+      start();
+    }
+
+    function follow(event: PointerEvent) {
+      if (!motion.matches || event.pointerType !== "mouse") return;
+      pointer = { x: event.clientX, y: event.clientY };
+      if (Math.hypot(pointer.x - x, pointer.y - y) > 55) start();
+    }
+
     function resize() {
       x = Math.min(x, window.innerWidth - WIDTH / 2);
       y = Math.min(y, window.innerHeight - HEIGHT / 2);
+      if (!pointer) goHome();
     }
 
-    motion.addEventListener("change", hide);
+    goHome();
+    motion.addEventListener("change", goHome);
     window.addEventListener("pointermove", follow);
     window.addEventListener("resize", resize);
-    window.addEventListener("blur", hide);
-    document.documentElement.addEventListener("pointerleave", hide);
+    window.addEventListener("blur", goHome);
+    document.documentElement.addEventListener("pointerleave", goHome);
     return () => {
       hide();
-      motion.removeEventListener("change", hide);
+      motion.removeEventListener("change", goHome);
       window.removeEventListener("pointermove", follow);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("blur", hide);
-      document.documentElement.removeEventListener("pointerleave", hide);
+      window.removeEventListener("blur", goHome);
+      document.documentElement.removeEventListener("pointerleave", goHome);
     };
   }, []);
 
