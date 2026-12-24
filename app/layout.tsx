@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CursorPup from "@/components/CursorPup";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -38,6 +39,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-[#0A0A0A] text-neutral-400 antialiased selection:bg-neutral-200 selection:text-neutral-950">
         {children}
+        <CursorPup />
       </body>
     </html>
   );
