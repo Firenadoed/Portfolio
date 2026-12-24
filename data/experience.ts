@@ -27,7 +27,7 @@ export const workExperiences: WorkExperience[] = [
     id: "exp-norsu",
     role: "Software Engineering Intern",
     company: "Negros Oriental State University — Accounting Office",
-    period: "JULY 2026 — NOVEMBER 2026",
+    period: "JULY 2026 — JANUARY 2027",
     location: "Dumaguete City, Negros Oriental",
     type: "INTERNSHIP",
     description:
