@@ -14,6 +14,11 @@ import {
   SiLaravel,
   SiPhp,
   SiMysql,
+  SiRust,
+  SiVite,
+  SiThreedotjs,
+  SiJavascript,
+  SiHtml5,
 } from "react-icons/si";
 
 export type TechIcon = {
@@ -64,4 +69,9 @@ export const iconMap: IconMap = {
   laravel: SiLaravel,
   php: SiPhp,
   mysql: SiMysql,
+  rust: SiRust,
+  vite: SiVite,
+  threejs: SiThreedotjs,
+  javascript: SiJavascript,
+  html5: SiHtml5,
 };

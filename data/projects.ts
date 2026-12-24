@@ -26,6 +26,126 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "nightshift",
+    title: "Nightshift",
+    image: "/nightshift/preview.png",
+    shortDescription:
+      "A local pixel-art clubroom dashboard for AI coding and research agents. Visualizes live subagent work at interactive desks, organizes project updates in a threaded Club Message Board, and ships as a sub-1 MB Rust binary with zero runtime dependencies.",
+    status: "Active",
+    techStack: [
+      { name: "Rust", icon: "rust" },
+      { name: "HTML5", icon: "html5" },
+      { name: "JavaScript", icon: "javascript" },
+    ],
+    liveUrl: "https://github.com/Firenadoed/Nightshift",
+    gallery: [
+      "/nightshift/preview.png",
+      "/nightshift/hotspots.png",
+      "/nightshift/roster.png",
+      "/nightshift/board.png",
+    ],
+    features: [
+      {
+        title: "Interactive Pixel-Art Clubroom",
+        description:
+          "12-desk two-floor pixel-art workspace (daylight Floor 1 and evening Floor 2) where AI agents appear at their desks, wander during Recess, and react to live task status updates.",
+      },
+      {
+        title: "Dual Built-In Modes (Research & Coding)",
+        description:
+          "Switch seamlessly between Research Mode (Club Lead, RRL Searcher, Experimenter, Verifier, Peer Reviewer, Visuals) and Coding Mode (Tech Lead, Developer, QA Tester, Codebase Scout, UI Designer, Code Reviewer).",
+      },
+      {
+        title: "Threaded Club Message Board",
+        description:
+          "Collects status updates and findings across chats and club members into per-project threads with agent avatars, roles, statuses, and timestamps.",
+      },
+      {
+        title: "Zero-Dependency Rust Binary & Offline Voices",
+        description:
+          "Compiles into a tiny standalone Windows executable embedding all frontend assets via build-time bundling, with optional offline character voices and no Python or Node runtime required.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Packaging a rich pixel-art web dashboard, sprites, and local HTTP API into a lightweight zero-setup desktop app.",
+        solution:
+          "Built a minimal Rust server using tiny_http and embedinator to embed all static assets directly inside a single sub-1 MB portable binary.",
+      },
+      {
+        challenge: "Keeping multiple AI coding harnesses and subagents synchronized cleanly without cluttering the UI.",
+        solution:
+          "Designed a simple local REST contract (/api/status, /api/board, /api/session/connect) paired with visual roster syncing and per-project threads.",
+      },
+    ],
+    sections: {
+      architecture:
+        "Nightshift runs a lightweight embedded Rust HTTP server (tiny_http + serde_json) that serves a custom HTML5 Canvas pixel-art clubroom and exposes local JSON endpoints for AI coding agents. Build-time asset embedding via embedinator produces a single portable binary with optional Windows installer packaging.",
+    },
+  },
+
+  {
+    slug: "isekai-inventory",
+    title: "Isekai Inventory",
+    image: "/isekai-inventory/menu.png",
+    shortDescription:
+      "A browser-based spatial inventory auto-battler inspired by Backpack Battles. Draft from 430+ items and 125+ weapons in Truck-kun's Shop, arrange polyomino gear on an expandable backpack grid for adjacency synergies, and battle across solo runs, Ghost Arena async PvP, Arena Brawl, and live 1v1 duels.",
+    status: "Live",
+    techStack: [
+      { name: "React", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Vite", icon: "vite" },
+      { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "Three.js", icon: "threejs" },
+      { name: "Supabase", icon: "supabase" },
+    ],
+    liveUrl: "https://isekai-inventory-beta.vercel.app",
+    gallery: [
+      "/isekai-inventory/menu.png",
+      "/isekai-inventory/prep.png",
+      "/isekai-inventory/battle.png",
+    ],
+    features: [
+      {
+        title: "Spatial Polyomino Grid & Adjacency Synergies",
+        description:
+          "Rotate and pack polyomino items (1×1, 1×3, 2×2, L-shapes) across expandable bags, aligning star patterns to trigger damage, crit, poison, mana, block, and haste synergies.",
+      },
+      {
+        title: "430+ Items, Crafting & Gem Socketing",
+        description:
+          "Five rarity tiers (Common to Godly) with recipe crafting, 2× identical twin merges, and a 5-tier gemstone fusion chain socketable directly into weapons and armor.",
+      },
+      {
+        title: "Deterministic Real-Time Auto-Battle Engine",
+        description:
+          "Seeded RNG combat pipeline simulating weapon cooldowns, stamina, accuracy, crit, thorns, poison, mana, and Nightfall Fatigue with Three.js projectile trails and x1/x2/x4 speed controls.",
+      },
+      {
+        title: "Async Ghost Arena & Live Multiplayer",
+        description:
+          "Supports solo roguelike runs through 85+ monsters, asynchronous Ghost Arena PvP against saved player backpacks, 2–4 player Arena Brawl lobbies, and real-time 1v1 duels powered by Supabase.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Ensuring identical combat outcomes across clients in real-time 1v1 duels and asynchronous Ghost Arena replays.",
+        solution:
+          "Engineered a pure, deterministic TypeScript combat engine driven by seeded RNG so every match resolves identically from the same loadout and seed.",
+      },
+      {
+        challenge: "Making drag-and-drop polyomino packing feel fluid with hundreds of items, recipes, and star-pattern buffs.",
+        solution:
+          "Implemented auto-swap on single-item overlap, Shift+Click quick-stashing, live recipe progress indicators, and one-click Unpack All reorganization.",
+      },
+    ],
+    sections: {
+      architecture:
+        "Isekai Inventory is built with React 19, TypeScript, Vite, and Tailwind CSS v4, pairing a deterministic client-side battle simulator and Three.js particle effects layer with Supabase for Ghost Arena loadout snapshots, Arena Brawl lobbies, Elo standings, and real-time 1v1 room synchronization.",
+    },
+  },
+
+  {
     slug: "laundrygo",
     title: "Laundry Shop Booking and Management System",
     image: "/laundrygo/laundrygo_main.jpeg",
@@ -91,7 +211,7 @@ export const projects: Project[] = [
   {
     slug: "figgerits-word-game",
     title: "Figgerits Word Game",
-    image: "/figgerits/main.jpg",
+    image: "/figgerits/menu.png",
     shortDescription:
       "A programming-themed puzzle game where players decode clues and discover hidden words related to software engineering concepts.",
     status: "Completed",
@@ -101,9 +221,9 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://game-wsn3.onrender.com",
     gallery: [
-      "/figgerits/game1.png",
-      "/figgerits/game2.png",
-      "/figgerits/game3.png",
+      "/figgerits/menu.png",
+      "/figgerits/game.png",
+      "/figgerits/leaderboard.png",
     ],
     features: [
       {

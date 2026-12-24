@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rohan Christopher Calape — Developer Portfolio
 
-## Getting Started
+Minimalist obsidian developer portfolio built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
-First, run the development server:
+**[Live Site — rohancalape.vercel.app](https://rohancalape.vercel.app)**
+
+---
+
+## Highlights
+
+- **Obsidian Split-Pane Layout:** Sticky identity sidebar with live availability status, inline tech pills, and a scrollable main column paired with a cursor-following radial spotlight.
+- **Floating Glass Top Bar & `Ctrl + K` Command Palette:** Scroll-spy active section pills (`About`, `Experience`, `Projects`, `Credentials`, `Activity`, `Contact`) plus keyboard-first navigation across sections, case studies, and quick actions.
+- **Selected Engineering Case Studies:** Dedicated `/projects` archive with technology filtering and `/projects/[slug]` deep-dives featuring icon+tooltip tech stacks, architectural notes, and screenshot lightboxes for **Nightshift**, **Isekai Inventory**, **LaundryGo**, and **Figgerits Word Game**.
+- **Live GitHub Activity Heatmap:** Server-cached `/api/github` route rendering real 53-week contribution activity directly from GitHub (`@Firenadoed`).
+- **Hardened Contact API:** `/api/contact` powered by Resend with input length/format validation, HTML escaping, sliding-window IP rate limiting, and sanitized error responses.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **Styling & Icons:** Tailwind CSS v4, Lucide React, React Icons
+- **Typography:** Inter, Space Grotesk, JetBrains Mono (`next/font/google`)
+- **Email & Deployment:** Resend, Vercel
+
+---
+
+## Local Development
 
 ```bash
+git clone https://github.com/Firenadoed/Portfolio.git
+cd Portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables (`.env.local`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Description |
+| :--- | :---: | :--- |
+| `RESEND_API_KEY` | For contact form | API key from [Resend](https://resend.com) |
+| `CONTACT_EMAIL` | For contact form | Destination inbox for contact submissions |
 
-## Learn More
+### Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev    # Start local dev server
+npm run lint   # Run ESLint
+npm run build  # Build production bundle
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT — see [LICENSE](LICENSE).

@@ -1,144 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --manga-paper: #EBE9DC;
-  --manga-paper-dark: #E0DDD0;
-  --manga-ink: #141412;
-  --manga-panel: #F8F7F0;
-  --manga-red: #D32F2F;
-  --manga-red-dark: #B71C1C;
-  --manga-muted: #66655E;
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --surface-hover: rgba(255, 255, 255, 0.035);
+  --foreground: #f5f5f5;
+  --muted: #a3a3a3;
+  --subtle: #737373;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
 }
 
-@theme {
-  --color-manga-paper: var(--manga-paper);
-  --color-manga-paper-dark: var(--manga-paper-dark);
-  --color-manga-ink: var(--manga-ink);
-  --color-manga-panel: var(--manga-panel);
-  --color-manga-red: var(--manga-red);
-  --color-manga-red-dark: var(--manga-red-dark);
-  --color-manga-muted: var(--manga-muted);
-
-  --font-display: 'Oswald', 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--foreground);
+  font-feature-settings: "ss03", "cv02", "cv11";
 }
 
 body {
-  background-color: var(--manga-paper);
-  color: var(--manga-ink);
-  font-family: var(--font-body), sans-serif;
+  background-color: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-sans);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Editorial Utility Classes */
-.font-display {
-  font-family: 'Oswald', 'Space Grotesk', sans-serif;
+/* Subtle inset micro-shadow (kroszborg tactile dark surface detail) */
+.pill-inset {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
-.manga-panel {
-  background-color: var(--manga-panel);
-  border: 3px solid var(--manga-ink);
-  box-shadow: 4px 4px 0px 0px var(--manga-ink);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+.card-hover-surface {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
-.manga-panel-interactive:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px 0px var(--manga-ink);
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-.manga-banner {
-  background-color: var(--manga-ink);
-  color: #F8F7F0;
-  border: 3px solid var(--manga-ink);
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
 }
 
-.manga-badge {
-  background-color: var(--manga-ink);
-  color: #ffffff;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.6rem;
-  border-radius: 0px;
-  font-size: 0.75rem;
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
 }
 
-.manga-badge-red {
-  background-color: var(--manga-red);
-  color: #ffffff;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.6rem;
-  font-size: 0.75rem;
-}
-
-/* Halftone / Screentone Texture Grids (10-20% Opacity) */
-.screentone-pattern {
-  background-image: radial-gradient(var(--manga-ink) 1px, transparent 1px);
-  background-size: 8px 8px;
-  opacity: 0.12;
-}
-
-.screentone-hero {
-  background-image: radial-gradient(var(--manga-ink) 1.2px, transparent 1.2px);
-  background-size: 10px 10px;
-  opacity: 0.15;
-}
-
-.screentone-header {
-  background-image: radial-gradient(var(--manga-red) 1px, transparent 1px);
-  background-size: 6px 6px;
-  opacity: 0.18;
-}
-
-/* Section Screentone Transition Divider */
-.screentone-divider {
-  background-image: radial-gradient(var(--manga-ink) 1px, transparent 1px);
-  background-size: 7px 7px;
-  opacity: 0.2;
-  height: 24px;
-  border-top: 2px solid var(--manga-ink);
-  border-bottom: 2px solid var(--manga-ink);
-}
-
-/* Dynamic Speed Lines Effect */
-.manga-speed-lines {
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 6px,
-    rgba(20, 20, 18, 0.12) 6px,
-    rgba(20, 20, 18, 0.12) 8px
-  );
-}
-
-.manga-speed-lines-red {
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 6px,
-    rgba(211, 47, 47, 0.2) 6px,
-    rgba(211, 47, 47, 0.2) 8px
-  );
-}
-
-.manga-input {
-  background-color: var(--manga-panel);
-  border: 2px solid var(--manga-ink);
-  color: var(--manga-ink);
-  font-weight: 500;
-  outline: none;
-  transition: all 0.15s ease;
-}
-
-.manga-input:focus {
-  border-color: var(--manga-red);
-  box-shadow: 3px 3px 0px 0px var(--manga-ink);
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
 }
