@@ -4,7 +4,7 @@ import { Suspense, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ArrowRight, Play } from "lucide-react";
 import { projects, Project } from "@/data/projects";
 import Spotlight from "@/components/Spotlight";
 import TechStackIcons from "@/components/TechStackIcons";
@@ -102,12 +102,32 @@ function ProjectsContent() {
                   href={`/projects/${project.slug}`}
                   className="relative block aspect-video w-full overflow-hidden border-b border-white/[0.06] bg-neutral-900"
                 >
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
+                  {project.video ? (
+                    <>
+                      <video
+                        src={project.video}
+                        poster={project.image}
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="metadata"
+                        aria-label={`${project.title} intro video preview`}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0A0A0A]/80 px-2 py-0.5 font-mono text-[10px] font-medium text-neutral-200 backdrop-blur-md">
+                        <Play className="h-2.5 w-2.5 fill-current" />
+                        Video
+                      </span>
+                    </>
+                  ) : (
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  )}
                 </Link>
 
                 <div className="p-5">

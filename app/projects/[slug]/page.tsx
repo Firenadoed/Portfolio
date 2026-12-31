@@ -64,15 +64,26 @@ export default async function ProjectPage({
           </a>
         </header>
 
-        {/* Hero Image */}
+        {/* Hero Media */}
         <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-neutral-900">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover"
-            priority
-          />
+          {project.video ? (
+            <video
+              src={project.video}
+              poster={project.image}
+              controls
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              className="object-cover"
+              priority
+            />
+          )}
         </div>
 
         {/* Summary & Stack */}

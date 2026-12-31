@@ -19,6 +19,9 @@ import {
   SiThreedotjs,
   SiJavascript,
   SiHtml5,
+  SiPython,
+  SiFastapi,
+  SiCloudflare,
 } from "react-icons/si";
 
 export type TechIcon = {
@@ -40,6 +43,7 @@ export type Project = {
   slug: string;
   title: string;
   image: string;
+  video?: string;
   shortDescription: string;
   status: string;
   techStack: TechIcon[];
@@ -74,4 +78,7 @@ export const iconMap: IconMap = {
   threejs: SiThreedotjs,
   javascript: SiJavascript,
   html5: SiHtml5,
+  python: SiPython,
+  fastapi: SiFastapi,
+  cloudflare: SiCloudflare,
 };

@@ -13,6 +13,7 @@ import {
   X,
   Check,
   Award,
+  Play,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import {
@@ -503,14 +504,37 @@ export default function PortfolioShell() {
                     <div className="group relative grid gap-4 rounded-xl border border-transparent p-4 transition-all duration-200 sm:grid-cols-8 sm:gap-6 lg:hover:!opacity-100 lg:group-hover/list:opacity-45 hover:border-white/[0.08] hover:bg-white/[0.03] card-hover-surface">
                       {/* Thumbnail */}
                       <div className="sm:col-span-3 sm:mt-1">
-                        <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-white/10 bg-neutral-900 transition group-hover:border-white/25">
-                          <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          />
-                        </div>
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="relative block aspect-video w-full overflow-hidden rounded-lg border border-white/10 bg-neutral-900 transition group-hover:border-white/25"
+                        >
+                          {project.video ? (
+                            <>
+                              <video
+                                src={project.video}
+                                poster={project.image}
+                                muted
+                                loop
+                                autoPlay
+                                playsInline
+                                preload="metadata"
+                                aria-label={`${project.title} intro video preview`}
+                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
+                              <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0A0A0A]/80 px-2 py-0.5 font-mono text-[10px] font-medium text-neutral-200 backdrop-blur-md">
+                                <Play className="h-2.5 w-2.5 fill-current" />
+                                Video
+                              </span>
+                            </>
+                          ) : (
+                            <Image
+                              src={project.image}
+                              alt={project.title}
+                              fill
+                              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            />
+                          )}
+                        </Link>
                       </div>
 
                       {/* Details */}
