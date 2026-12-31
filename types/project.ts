@@ -39,6 +39,19 @@ export type ProjectChallenge = {
   solution: string;
 };
 
+export type ProjectBenchmarkMetric = {
+  value: string;
+  label: string;
+  detail?: string;
+};
+
+export type ProjectBenchmarks = {
+  summary: string;
+  metrics: ProjectBenchmarkMetric[];
+  chartImage?: string;
+  chartCaption?: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -49,6 +62,8 @@ export type Project = {
   techStack: TechIcon[];
   liveUrl: string;
   gallery: string[];
+  galleryCaptions?: string[];
+  benchmarks?: ProjectBenchmarks;
   features: ProjectFeature[];
   challenges: ProjectChallenge[];
   sections: {

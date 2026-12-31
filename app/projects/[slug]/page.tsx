@@ -100,6 +100,18 @@ export default async function ProjectPage({
           </div>
         </section>
 
+        {/* Interface / Screenshots */}
+        {project.gallery && project.gallery.length > 0 && (
+          <div className="mt-12 border-t border-white/[0.08] pt-10">
+            <GallerySlider
+              images={project.gallery}
+              title={project.title}
+              captions={project.galleryCaptions}
+              heading={project.galleryCaptions ? "Interface" : "Screenshots"}
+            />
+          </div>
+        )}
+
         {/* Key Features */}
         {project.features && project.features.length > 0 && (
           <section className="mt-12 border-t border-white/[0.08] pt-10">
@@ -148,11 +160,55 @@ export default async function ProjectPage({
           </section>
         )}
 
-        {/* Gallery */}
-        {project.gallery && project.gallery.length > 0 && (
-          <div className="mt-12 border-t border-white/[0.08] pt-10">
-            <GallerySlider images={project.gallery} title={project.title} />
-          </div>
+        {/* Supporting Benchmarks */}
+        {project.benchmarks && (
+          <section className="mt-12 border-t border-white/[0.08] pt-10">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
+              Supporting Benchmarks
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-400">
+              {project.benchmarks.summary}
+            </p>
+
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {project.benchmarks.metrics.map((metric, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 pill-inset"
+                >
+                  <p className="font-display text-2xl font-semibold tracking-tight text-neutral-100">
+                    {metric.value}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-neutral-300">
+                    {metric.label}
+                  </p>
+                  {metric.detail && (
+                    <p className="mt-1 font-mono text-[10px] text-neutral-500">
+                      {metric.detail}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {project.benchmarks.chartImage && (
+              <figure className="mt-5 space-y-2">
+                <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-neutral-900">
+                  <Image
+                    src={project.benchmarks.chartImage}
+                    alt={project.benchmarks.chartCaption || `${project.title} supporting benchmark chart`}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                {project.benchmarks.chartCaption && (
+                  <figcaption className="text-xs leading-relaxed text-neutral-500">
+                    {project.benchmarks.chartCaption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+          </section>
         )}
 
         {/* Architecture */}

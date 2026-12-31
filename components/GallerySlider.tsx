@@ -7,9 +7,16 @@ import { useEffect, useState } from "react";
 interface GallerySliderProps {
   images: string[];
   title: string;
+  captions?: string[];
+  heading?: string;
 }
 
-export default function GallerySlider({ images, title }: GallerySliderProps) {
+export default function GallerySlider({
+  images,
+  title,
+  captions,
+  heading = "Screenshots",
+}: GallerySliderProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -40,7 +47,7 @@ export default function GallerySlider({ images, title }: GallerySliderProps) {
       <section>
         <div className="mb-5 flex items-center justify-between">
           <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
-            Screenshots
+            {heading}
           </h2>
           <span className="font-mono text-[11px] tabular-nums text-neutral-500">
             {images.length} images
@@ -49,19 +56,25 @@ export default function GallerySlider({ images, title }: GallerySliderProps) {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {images.map((image, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => openLightbox(index)}
-              className="group relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-neutral-900 transition hover:border-white/25"
-            >
-              <Image
-                src={image}
-                alt={`${title} screenshot ${index + 1}`}
-                fill
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            </button>
+            <figure key={index} className="space-y-2">
+              <button
+                type="button"
+                onClick={() => openLightbox(index)}
+                className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-neutral-900 transition hover:border-white/25"
+              >
+                <Image
+                  src={image}
+                  alt={captions?.[index] || `${title} screenshot ${index + 1}`}
+                  fill
+                  className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+              {captions?.[index] && (
+                <figcaption className="text-xs leading-relaxed text-neutral-400">
+                  {captions[index]}
+                </figcaption>
+              )}
+            </figure>
           ))}
         </div>
       </section>
@@ -115,8 +128,13 @@ export default function GallerySlider({ images, title }: GallerySliderProps) {
               </>
             )}
 
-            <p className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#121212]/90 px-3 py-1 font-mono text-[11px] tabular-nums text-neutral-300">
-              {currentIndex + 1} / {images.length}
+            <p className="absolute bottom-4 left-1/2 max-w-[90%] -translate-x-1/2 rounded-full border border-white/10 bg-[#121212]/90 px-3.5 py-1 text-center font-mono text-[11px] tabular-nums text-neutral-300">
+              <span>{currentIndex + 1} / {images.length}</span>
+              {captions?.[currentIndex] && (
+                <span className="ml-2 font-sans text-neutral-400">
+                  — {captions[currentIndex]}
+                </span>
+              )}
             </p>
           </div>
         </div>

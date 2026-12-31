@@ -8,6 +8,19 @@ export interface ProjectChallenge {
   solution: string;
 }
 
+export interface ProjectBenchmarkMetric {
+  value: string;
+  label: string;
+  detail?: string;
+}
+
+export interface ProjectBenchmarks {
+  summary: string;
+  metrics: ProjectBenchmarkMetric[];
+  chartImage?: string;
+  chartCaption?: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -18,6 +31,8 @@ export interface Project {
   techStack: { name: string; icon: string }[];
   liveUrl: string;
   gallery: string[];
+  galleryCaptions?: string[];
+  benchmarks?: ProjectBenchmarks;
   features: ProjectFeature[];
   challenges: ProjectChallenge[];
   sections: {
@@ -46,11 +61,30 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://babaylan.vercel.app",
     gallery: [
-      "/babaylan/poster.jpg",
-      "/babaylan/trace.jpg",
-      "/babaylan/workspace-rail.jpg",
-      "/babaylan/benchmark.jpg",
+      "/babaylan/ui-workspace.jpg",
+      "/babaylan/ui-review.jpg",
+      "/babaylan/ui-library.jpg",
+      "/babaylan/ui-experiments.jpg",
     ],
+    galleryCaptions: [
+      "Overview — Draft version tracking, review progress, and items needing attention",
+      "Review claims — Cited claim paired with its highlighted PDF passage on page 12",
+      "My library — Indexed research PDFs, page counts, and peer-review metadata",
+      "Experiments — Logged runs, status badges, and reported metric provenance",
+    ],
+    benchmarks: {
+      summary:
+        "Paired AI workflow evaluation (Babaylan MCP vs. raw manuscript & PDF files across 10 audit propositions, commit d62350c) supporting the scoped retrieval architecture.",
+      metrics: [
+        { value: "-40.5%", label: "Total input tokens", detail: "71,152 vs. 119,606 baseline" },
+        { value: "-21.0%", label: "Faster run time", detail: "55.2s vs. 69.8s" },
+        { value: "10/10", label: "Verified quotes", detail: "0 missed problems" },
+        { value: "0", label: "False alarms", detail: "25% fewer host tool calls" },
+      ],
+      chartImage: "/babaylan/benchmark.jpg",
+      chartCaption:
+        "Paired MCP workflow benchmark comparing Babaylan scoped retrieval against raw files across the same manuscript, 5 PDFs, and research logs.",
+    },
     features: [
       {
         title: "Claim-to-Passage Citation Verification",
